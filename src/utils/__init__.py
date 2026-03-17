@@ -10,7 +10,8 @@ from .files import (
     read_json,
     write_json,
     file_exists,
-    get_data_dir
+    get_data_dir,
+    get_project_root
 )
 
 from .logging import (
@@ -54,6 +55,7 @@ __all__ = [
     'write_json',
     'file_exists',
     'get_data_dir',
+    'get_project_root',
     # logging
     'setup_logger',
     'get_logger',
