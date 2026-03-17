@@ -1,0 +1,13 @@
+Refine this image prompt for SDXL to create a cinematic, symbolic illustration:
+
+ORIGINAL PROMPT:
+{original_prompt}
+
+Add visual style details for:
+- cinematic illustration
+- symbolic visual storytelling
+- dramatic light and shadow
+- detailed concept art
+- professional composition
+
+Return only the refined prompt, no explanation.

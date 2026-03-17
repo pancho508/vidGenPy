@@ -1,0 +1,24 @@
+Break this narration script into 10 visual scenes for an explainer video.
+
+For each scene provide:
+- short scene title (2-4 words)
+- 1-2 sentence excerpt from the script that the image supports
+- one detailed visual prompt suitable for SDXL
+- estimated duration in seconds
+
+The images should be symbolic, cinematic, and coherent.
+Avoid text in the image.
+
+Return your response as a valid JSON array with this structure:
+[
+  {
+    "scene_number": 1,
+    "title": "Opening",
+    "script_excerpt": "excerpt from script...",
+    "image_prompt": "detailed visual description...",
+    "duration_seconds": 12
+  }
+]
+
+SCRIPT:
+{script}

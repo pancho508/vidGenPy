@@ -1,0 +1,30 @@
+# Pipeline Configuration
+
+# Video Settings
+target_video_minutes: 10
+target_script_words: 1400
+
+# Text Chunking
+chunk_token_size: 1800
+chunk_overlap_tokens: 150
+
+# LLM Processing
+max_parallel_summaries: 2
+ollama_timeout_seconds: 120
+
+# Scene Generation
+scene_count: 10
+
+# Image Generation
+image_width: 1024
+image_height: 1024
+image_steps: 25
+image_cfg_scale: 7.0
+
+# Subtitle Settings
+subtitle_language: en
+
+# Logging
+log_level: INFO
+log_to_file: true
+log_to_console: true

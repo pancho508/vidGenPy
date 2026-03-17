@@ -1,0 +1,12 @@
+You are combining partial book summaries into one coherent overview.
+
+Create:
+1. A short overview of the book
+2. The most important themes
+3. The best ideas to include in a 10-minute summary video
+4. Any recurring symbols, characters, or arguments
+
+Keep the output organized and concise.
+
+PARTIAL SUMMARIES TO COMBINE:
+{summaries}
