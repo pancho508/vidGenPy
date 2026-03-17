@@ -91,10 +91,12 @@ def create_video_filter(scenes, images_dir, total_duration, subtitle_path=None, 
         # Ken Burns effect: slow zoom in
         # zoompan filter: zoom from 1.0 to 1.1 over the duration
         # x and y keep the image centered
+        # setpts=PTS-STARTPTS ensures proper timestamp handling
         zoom_filter = (
             f"[{i}:v]scale={width*2}:{height*2},"
             f"zoompan=z='min(zoom+0.0015,1.1)':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
-            f"s={width}x{height}:fps={fps}[v{i}]"
+            f"s={width}x{height}:fps={fps},"
+            f"trim=duration={duration},setpts=PTS-STARTPTS[v{i}]"
         )
         filters.append(zoom_filter)
     
@@ -194,8 +196,7 @@ def assemble_video(book_id, force, logger):
     has_subtitles = file_exists(subtitle_path)
     if has_subtitles:
         logger.info(f"Subtitles available: {subtitle_path.name}")
-        logger.info("Note: Subtitles will not be burned in (ffmpeg build lacks subtitle filter)")
-        logger.info("      Subtitle file can be used separately or with compatible players")
+        logger.info("Adding subtitles as soft subs (embedded track)")
     else:
         logger.warning("⚠ No subtitles found, video will have no captions")
     
@@ -215,12 +216,16 @@ def assemble_video(book_id, force, logger):
     input_args.extend(["-i", str(audio_path)])
     
     # Create filter_complex for Ken Burns effect
-    # Note: Subtitles are skipped because ffmpeg build lacks subtitle filter
+    # Add subtitle input if available
+    if has_subtitles:
+        input_args.extend(["-i", str(subtitle_path)])
+    
+    # Create filter_complex for Ken Burns effect
     video_filter = create_video_filter(
         scenes, 
         images_dir, 
         audio_duration,
-        subtitle_path=None  # Skip subtitles for now
+        subtitle_path=None  # Don't burn subs in filter
     )
     
     # Build final command
@@ -236,6 +241,14 @@ def assemble_video(book_id, force, logger):
         "-map", "[vout]",
         "-map", f"{len(scenes)}:a",  # Audio from last input
     ])
+    
+    # Add subtitle mapping if available
+    if has_subtitles:
+        ffmpeg_cmd.extend([
+            "-map", f"{len(scenes)+1}:s",  # Subtitle from input after audio
+            "-c:s", "mov_text",  # Use mov_text codec for MP4 compatibility
+            "-metadata:s:s:0", "language=eng"
+        ])
     
     # Output settings
     ffmpeg_cmd.extend([
