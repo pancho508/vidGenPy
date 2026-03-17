@@ -73,7 +73,11 @@ def call_ollama(prompt: str, logger, timeout: int = 180) -> str:
     payload = {
         'model': model,
         'prompt': prompt,
-        'stream': False
+        'stream': False,
+        'options': {
+            'num_predict': 4000,  # Allow longer responses for 2000-word scripts
+            'temperature': 0.8     # More creative for engaging narration
+        }
     }
     
     try:
@@ -151,6 +155,14 @@ def generate_script(book_id: str, force: bool, logger) -> bool:
         
         logger.info(f"✓ Script generated: {word_count} words ({char_count} characters)")
         logger.info(f"✓ Target was: {target_words} words")
+        
+        # Validate length
+        if word_count < target_words * 0.75:  # Less than 75% of target
+            logger.warning(f"⚠ Script is only {word_count}/{target_words} words ({word_count*100//target_words}% of target)")
+            logger.warning("  Consider using --force to regenerate with a more detailed summary")
+        elif word_count < target_words * 0.9:  # Less than 90% of target
+            logger.warning(f"⚠ Script is a bit short: {word_count}/{target_words} words")
+        
         logger.info(f"✓ Saved to: {output_path}")
         
         return True

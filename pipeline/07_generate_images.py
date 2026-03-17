@@ -34,6 +34,7 @@ from src.utils import (
     get_book_id,
     list_books,
     read_json,
+    read_text,
     file_exists,
     get_data_dir,
     setup_logger,
@@ -48,6 +49,44 @@ def load_settings():
     settings_path = root / "config" / "settings.yaml"
     with open(settings_path, 'r') as f:
         return yaml.safe_load(f)
+
+
+def refine_prompt_with_style(original_prompt, style_guide, logger):
+    """
+    Enhance image prompt with style guide information for consistency.
+    
+    Args:
+        original_prompt: The base image prompt from scene extraction
+        style_guide: Dict with characters, settings, style, color_palette
+        logger: Logger instance
+        
+    Returns:
+        Enhanced prompt string
+    """
+    if not style_guide:
+        return original_prompt
+    
+    # Build style additions
+    style_additions = []
+    
+    # Add overall art style
+    if style_guide.get('style'):
+        style_additions.append(style_guide['style'])
+    
+    # Add color palette guidance
+    if style_guide.get('color_palette'):
+        style_additions.append(style_guide['color_palette'])
+    
+    # Combine original prompt with style
+    if style_additions:
+        enhanced = f"{original_prompt}, {', '.join(style_additions)}"
+    else:
+        enhanced = original_prompt
+    
+    logger.debug(f"  Original: {original_prompt[:80]}...")
+    logger.debug(f"  Enhanced: {enhanced[:80]}...")
+    
+    return enhanced
 
 
 def check_comfyui(logger):
@@ -185,7 +224,7 @@ def wait_for_completion(comfyui_url, prompt_id, logger, timeout=300):
     return False
 
 
-def generate_image(scene, book_id, comfyui_url, settings, logger):
+def generate_image(scene, book_id, comfyui_url, settings, style_guide, logger):
     """Generate a single image for a scene"""
     scene_num = scene.get("scene_number", 0)
     prompt = scene.get("image_prompt", "")
@@ -193,6 +232,9 @@ def generate_image(scene, book_id, comfyui_url, settings, logger):
     if not prompt:
         logger.warning(f"⚠ Scene {scene_num} has no image prompt, skipping")
         return False
+    
+    # Refine prompt with style guide for consistency
+    prompt = refine_prompt_with_style(prompt, style_guide, logger)
     
     # Output path
     data_dir = get_data_dir()
@@ -264,6 +306,7 @@ def generate_images(book_id, force, logger):
     
     # Input
     scene_plan_path = data_dir / "scene_plans" / f"{book_id}.scenes.json"
+    style_guide_path = data_dir / "visual_guides" / f"{book_id}.style.json"
     
     # Check input
     if not file_exists(scene_plan_path):
@@ -282,13 +325,23 @@ def generate_images(book_id, force, logger):
     scene_count = len(scenes)
     logger.info(f"Found {scene_count} scenes to generate")
     
+    # Load style guide if available
+    style_guide = None
+    if file_exists(style_guide_path):
+        logger.info("✓ Loading style guide for consistent visuals")
+        style_guide = json.loads(read_text(str(style_guide_path)))
+        logger.info(f"  Style: {style_guide.get('style', 'N/A')[:60]}...")
+    else:
+        logger.warning("⚠ No style guide found, images may vary in style")
+        logger.info("  Run: python pipeline/05.5_extract_style_guide.py first")
+    
     # Check ComfyUI
     comfyui_url = check_comfyui(logger)
     
     # Generate each image
     success_count = 0
     for scene in scenes:
-        if generate_image(scene, book_id, comfyui_url, settings, logger):
+        if generate_image(scene, book_id, comfyui_url, settings, style_guide, logger):
             success_count += 1
     
     logger.info("")

@@ -1,12 +1,13 @@
 You are combining partial book summaries into one coherent overview.
 
-Create:
-1. A short overview of the book
-2. The most important themes
-3. The best ideas to include in a 10-minute summary video
-4. Any recurring symbols, characters, or arguments
+Create a detailed 800-1000 word overview that preserves:
+1. Key plot points and story progression
+2. Main characters and their development
+3. Important themes and ideas
+4. Recurring symbols, settings, and arguments
+5. Specific details that will make a rich 10-minute video
 
-Keep the output organized and concise.
+Keep the output organized but preserve enough detail for script expansion.
 
 PARTIAL SUMMARIES TO COMBINE:
 {summaries}

@@ -1,0 +1,28 @@
+Analyze the following video script and extract a comprehensive visual style guide for generating consistent images.
+
+Provide your response as a valid JSON object with this exact structure:
+
+{
+  "characters": {
+    "character_name": "detailed physical description including age, build, hair, facial features, typical clothing"
+  },
+  "settings": {
+    "setting_name": "detailed environment description including lighting, architecture, mood, key visual elements"
+  },
+  "style": "overall art direction and visual style (e.g., 'cinematic illustration, dramatic lighting, symbolic imagery')",
+  "color_palette": "dominant colors and mood (e.g., 'muted earth tones, grays, dim blues, warm morning light')",
+  "mood": "overall emotional tone (e.g., 'somber, introspective, unsettling')"
+}
+
+Requirements:
+- Extract ONLY characters and settings that appear multiple times or are central to the story
+- Physical descriptions should be specific and consistent
+- Settings should capture the atmosphere and key visual elements
+- Style should guide the art direction across all images
+- Color palette should create visual coherence
+- Keep descriptions concise but detailed enough for image generation
+
+Return ONLY the JSON object, no additional text.
+
+Script:
+{script}

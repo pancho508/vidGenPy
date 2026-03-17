@@ -1,21 +1,23 @@
 Write a spoken YouTube-style script for a 10-minute summary video.
 
 Requirements:
-- target about 1400 words
-- clear spoken language
-- coherent flow from intro to conclusion
-- educational but engaging
-- do not sound overly dramatic or clickbait-y
-- base the script only on the provided summary
-
-Include natural transitions between sections.
+- TARGET EXACTLY 2000 WORDS (this is critical for proper video length)
+- Write 8-10 distinct sections, each 200-250 words
+- Clear spoken language with natural pacing
+- Coherent flow from intro to conclusion
+- Educational but engaging tone
+- Do not sound overly dramatic or clickbait-y
+- Base the script only on the provided summary
+- Include specific examples, quotes, and details
+- Use natural transitions between sections
 
 Structure:
-- Title
-- Hook / opening question
-- Short intro to the book
-- 5-7 main ideas or story beats
-- Conclusion / takeaway
+- Title and opening hook (200 words)
+- Introduction to the book and context (200 words)
+- 6-8 main sections covering key ideas/story beats (200-250 words each)
+- Conclusion and takeaway (200 words)
+
+REMEMBER: The script MUST be around 2000 words for a full 10-minute video.
 
 BOOK SUMMARY:
 {book_summary}

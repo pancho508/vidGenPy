@@ -136,6 +136,7 @@ def extract_scenes(book_id, force, logger):
     
     # Input
     script_path = data_dir / "scripts" / f"{book_id}.script.txt"
+    style_guide_path = data_dir / "visual_guides" / f"{book_id}.style.json"
     
     # Output
     output_dir = data_dir / "scene_plans"
@@ -163,9 +164,44 @@ def extract_scenes(book_id, force, logger):
     word_count = len(script_text.split())
     logger.info(f"Script: {word_count} words")
     
+    # Load settings
+    settings = load_settings()
+    scene_count = settings.get('scene_count', 10)
+    logger.info(f"Target scenes: {scene_count}")
+    
+    # Load style guide if available
+    style_guide_text = ""
+    if file_exists(style_guide_path):
+        logger.info("✓ Found style guide, will use for consistency")
+        style_guide = json.loads(read_text(str(style_guide_path)))
+        
+        # Format style guide for prompt
+        style_parts = []
+        style_parts.append("\nVISUAL STYLE GUIDE:")
+        style_parts.append(f"Art Style: {style_guide.get('style', 'N/A')}")
+        style_parts.append(f"Color Palette: {style_guide.get('color_palette', 'N/A')}")
+        style_parts.append(f"Mood: {style_guide.get('mood', 'N/A')}")
+        
+        if style_guide.get('characters'):
+            style_parts.append("\nCharacters:")
+            for name, desc in style_guide['characters'].items():
+                style_parts.append(f"  - {name}: {desc}")
+        
+        if style_guide.get('settings'):
+            style_parts.append("\nSettings:")
+            for name, desc in style_guide['settings'].items():
+                style_parts.append(f"  - {name}: {desc}")
+        
+        style_parts.append("\nUSE THESE DESCRIPTIONS in your image prompts to maintain visual consistency.\n")
+        style_guide_text = "\n".join(style_parts)
+    else:
+        logger.warning("⚠ No style guide found, images may be inconsistent")
+        logger.info("  Run 05.5_extract_style_guide.py first for better results")
+    
     # Load prompt template
     prompt_template = load_prompt_template()
-    prompt = prompt_template.replace("{script}", script_text)
+    prompt = prompt_template.replace("{scene_count}", str(scene_count))
+    prompt = prompt.replace("{script}", style_guide_text + "\n\n" + script_text)
     
     # Call Ollama
     logger.info("Extracting scenes using Ollama...")

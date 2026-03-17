@@ -2,7 +2,7 @@
 
 # Video Settings
 target_video_minutes: 10
-target_script_words: 1400
+target_script_words: 2000  # Increased for full 10-minute videos
 
 # Text Chunking
 chunk_token_size: 1800
@@ -13,7 +13,7 @@ max_parallel_summaries: 2
 ollama_timeout_seconds: 120
 
 # Scene Generation
-scene_count: 10
+scene_count: 50  # Increased for 10-minute videos (~12 sec per scene)
 
 # Image Generation
 image_width: 1024

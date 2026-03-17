@@ -1,13 +1,14 @@
-Break this narration script into 10 visual scenes for an explainer video.
+Break this narration script into {scene_count} visual scenes for an explainer video.
 
 For each scene provide:
 - short scene title (2-4 words)
 - 1-2 sentence excerpt from the script that the image supports
 - one detailed visual prompt suitable for SDXL
-- estimated duration in seconds
+- estimated duration in seconds (aim for ~12 seconds per scene on average)
 
-The images should be symbolic, cinematic, and coherent.
+The images should be symbolic, cinematic, and visually coherent.
 Avoid text in the image.
+Maintain consistent visual style across all scenes.
 
 Return your response as a valid JSON array with this structure:
 [
